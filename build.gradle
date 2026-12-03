@@ -106,8 +106,6 @@ publishMods {
         server = true
         accessToken = providers.environmentVariable("CURSE_TOKEN")
         minecraftVersions.add(minecraft_version)
-        minecraftVersions.add("26.1")
-        minecraftVersions.add("26.1.1")
         requires("kiwi-fabric")
         optional("cloth-config")
     }
@@ -115,8 +113,6 @@ publishMods {
         projectId = "uaLW6JVR"
         accessToken = providers.environmentVariable("MODRINTH_TOKEN")
         minecraftVersions.add(minecraft_version)
-        minecraftVersions.add("26.1")
-        minecraftVersions.add("26.1.1")
         requires("kiwi")
         optional("cloth-config")
     }

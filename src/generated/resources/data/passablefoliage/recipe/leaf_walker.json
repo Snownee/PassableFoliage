@@ -17,7 +17,6 @@
     }
   ],
   "type": "minecraft:crafting_shapeless",
-  "category": "misc",
   "ingredients": [
     "minecraft:enchanted_book",
     "#minecraft:leaves"
