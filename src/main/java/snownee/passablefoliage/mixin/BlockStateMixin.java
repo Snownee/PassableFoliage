@@ -20,6 +20,7 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockBehaviour.BlockStateBase;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.EntityCollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
@@ -145,7 +146,7 @@ public class BlockStateMixin {
 	}
 
 	@Inject(at = @At("HEAD"), method = "isViewBlocking", cancellable = true)
-	private void pfoliage_isViewBlocking(BlockGetter level, BlockPos pos, CallbackInfoReturnable<Boolean> ci) {
+	private void pfoliage_isViewBlocking(BlockGetter level, BlockPos pos, AABB box, CallbackInfoReturnable<Boolean> ci) {
 		if (PassableFoliageCommonConfig.alwaysNotViewBlocking && PassableFoliage.isPassable(self())) {
 			ci.setReturnValue(false);
 		}
