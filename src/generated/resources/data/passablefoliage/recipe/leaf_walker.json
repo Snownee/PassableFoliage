@@ -8,10 +8,8 @@
           "module": "passablefoliage:enchantment"
         },
         {
-          "condition": "fabric:not",
-          "value": {
-            "condition": "passablefoliage:always_leaf_walking"
-          }
+          "condition": "kiwi:eval",
+          "ex": "!CFG('passablefoliage.common.alwaysLeafWalking')"
         }
       ]
     }

@@ -22,8 +22,8 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
+import snownee.kiwi.recipe.EvalCondition;
 import snownee.kiwi.recipe.ModuleLoadedCondition;
-import snownee.passablefoliage.AlwaysLeafWalkingCondition;
 import snownee.passablefoliage.PassableFoliage;
 
 public class PFRecipeProvider extends FabricRecipeProvider {
@@ -45,7 +45,7 @@ public class PFRecipeProvider extends FabricRecipeProvider {
 						.getOrThrow(PFEnchantmentProvider.LEAF_WALKER);
 				ResourceCondition condition = ResourceConditions.and(
 						new ModuleLoadedCondition(PassableFoliage.id("enchantment")),
-						ResourceConditions.not(new AlwaysLeafWalkingCondition()));
+						new EvalCondition("!CFG('passablefoliage.common.alwaysLeafWalking')"));
 				RecipeOutput withConditions = withConditions(output, condition);
 				ItemEnchantments.Mutable enchantments = new ItemEnchantments.Mutable(ItemEnchantments.EMPTY);
 				enchantments.set(holder, 1);

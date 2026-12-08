@@ -1,4 +1,4 @@
-// 26.3	-999999999-01-01T00:00:00	Passable Foliage/Tags for minecraft:block
+// 26.4	-999999999-01-01T00:00:00	Passable Foliage/Tags for minecraft:block
 fe77cf19efd557cd10fe885c91d042fa9c059225 data/minecraft/tags/block/prevent_mob_spawning_inside.json
-a4e8097fff07f9a74259d6b5dd583f3437ff28a2 data/minecraft/tags/block/support_override_snow_layer.json
-a4e8097fff07f9a74259d6b5dd583f3437ff28a2 data/passablefoliage/tags/block/passables.json
+87d87357c4a3142fe8b66e4d55ac3f10da6ce876 data/minecraft/tags/block/support_override_snow_layer.json
+87d87357c4a3142fe8b66e4d55ac3f10da6ce876 data/passablefoliage/tags/block/passables.json

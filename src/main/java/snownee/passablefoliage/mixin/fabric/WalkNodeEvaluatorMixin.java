@@ -19,15 +19,17 @@ import snownee.passablefoliage.PassableFoliageCommonConfig;
 public class WalkNodeEvaluatorMixin {
 	@Inject(
 			method = "getPathTypeFromState",
-			at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/BlockState;isAir()Z"),
+			at = @At(
+					value = "INVOKE",
+					target = "Lnet/minecraft/world/level/block/state/BlockState;getBlock()Lnet/minecraft/world/level/block/Block;"),
 			cancellable = true)
 	private static void pfoliage_useCorrectPathType(
-			BlockGetter blockGetter,
-			BlockPos blockPos,
+			BlockGetter level,
+			BlockPos pos,
 			CallbackInfoReturnable<PathType> cir,
-			@Local BlockState state) {
+			@Local(name = "blockState") BlockState blockState) {
 		if (!PassableFoliageCommonConfig.playerOnly && PassableFoliageCommonConfig.modifyPathFinding &&
-				PassableFoliage.isPassable(state)) {
+				PassableFoliage.isPassable(blockState)) {
 			cir.setReturnValue(PathType.LEAVES);
 		}
 	}

@@ -18,7 +18,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import snownee.passablefoliage.duck.PassableFoliageBlock;
@@ -67,23 +67,22 @@ public final class PassableFoliage {
 
 		if (!PassableFoliageCommonConfig.soundsPlayerOnly || entity instanceof Player) {
 			if (blockState.is(BlockTags.LEAVES)) {
+				BlockSoundSet sounds = blockState.getSounds(world);
 				// play a sound when an entity falls into leaves; do this before altering motion
 				if (livingEntity.fallDistance > 3f) {
-					SoundType soundType = blockState.getSoundType();
-					entity.playSound(
-							soundType.getBreakSound(),
-							soundType.getVolume() * 0.6f * PassableFoliageCommonConfig.soundVolume,
-							soundType.getPitch() * 0.65f);
+					sounds.breakSound().ifPresent(sound -> entity.playSound(
+							sound,
+							sounds.volume() * 0.6f * PassableFoliageCommonConfig.soundVolume,
+							sounds.pitch() * 0.65f));
 				}
 				// play a sound when an entity is moving through leaves (only play sound every 6 ticks as to not flood sound events)
 				else if (world.getGameTime() % 6 == 0) {
 					double motion = entity.getKnownSpeed().lengthSqr();
 					if (motion > 5e-7) {
-						SoundType soundType = blockState.getSoundType();
-						entity.playSound(
-								soundType.getHitSound(),
-								soundType.getVolume() * 0.5f * PassableFoliageCommonConfig.soundVolume,
-								soundType.getPitch() * 0.45f);
+						sounds.hitSound().ifPresent(sound -> entity.playSound(
+								sound,
+								sounds.volume() * 0.5f * PassableFoliageCommonConfig.soundVolume,
+								sounds.pitch() * 0.45f));
 					}
 				}
 			}
